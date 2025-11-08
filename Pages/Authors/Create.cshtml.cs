@@ -21,7 +21,7 @@ namespace Nonu_Stefania_lab2.Pages.Authors
 
         public IActionResult OnGet()
         {
-            ViewData["Author"] = new SelectList(_context.Set<Author>(), "ID",
+            ViewData["AuthorID"] = new SelectList(_context.Set<Author>(), "ID", "FirstName",
 "LastName");
             return Page();
         }
@@ -34,7 +34,7 @@ namespace Nonu_Stefania_lab2.Pages.Authors
         {
             if (!ModelState.IsValid)
             {
-                ViewData["Author"] = new SelectList(_context.Set<Author>(), "ID",
+                ViewData["AuthorID"] = new SelectList(_context.Set<Author>(), "ID", "FirstName",
 "LastName");
                 return Page();
             }

@@ -29,6 +29,12 @@ namespace Nonu_Stefania_lab2.Pages.Books
             }
 
             var book = await _context.Book.FirstOrDefaultAsync(m => m.ID == id);
+            Book = await _context.Book
+                .Include(i => i.Publisher)
+                .Include(i => i.Author)
+                .Include(i => i.BookCategories)
+                .ThenInclude(i => i.Category)
+                .FirstOrDefaultAsync(s => s.ID == id);
             if (book == null)
             {
                 return NotFound();
